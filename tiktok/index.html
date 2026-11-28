@@ -1,0 +1,14 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok connect</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<h1>เชื่อม TikTok</h1>
+<div class="card" id="box">กำลังอ่านโค้ด…</div>
+<p class="muted">This page only shows the authorization code in your browser so you can paste it into your own app. Nothing is sent or stored. · <a href="../privacy.html">Privacy Policy</a></p>
+<script>
+const q=new URLSearchParams(location.search),code=q.get("code"),err=q.get("error"),box=document.getElementById("box");
+if(code){box.innerHTML='<p>คัดลอกลิงก์นี้ไปวางในช่อง <b>"2) วางลิงก์จากช่อง address หลังกดอนุญาต"</b> ในหน้า ⚙️ ตั้งค่า ของแผงควบคุม</p><p><code id="c"></code></p><button id="b">คัดลอก</button>';
+ document.getElementById("c").textContent=location.href;
+ document.getElementById("b").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById("b").textContent="คัดลอกแล้ว ✓"}catch{}};}
+else if(err){box.textContent="TikTok แจ้งว่า: "+err+" "+(q.get("error_description")||"");}
+else box.textContent="ยังไม่มีโค้ด — เริ่มจากปุ่ม \"1) เปิดหน้าอนุญาต TikTok\" ในแผงควบคุม";
+</script>
+</main></body></html>
